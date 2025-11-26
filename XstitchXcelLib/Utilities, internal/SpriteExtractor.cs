@@ -40,7 +40,7 @@ namespace XstitchXcelLib.Utilities
 		{
 			var color = System.Drawing.ColorTranslator.FromOle((int)cell.Interior.Color);
 
-			if ((color.A & color.R & color.G & color.B) == 255 && cell.Interior.ColorIndex == -4142)
+			if ((color.A & color.R & color.G & color.B) == 255 && (int)cell.Interior.ColorIndex == -4142)
 				color = System.Drawing.Color.Transparent;
 
 			// var text = (cell.Value2 is string str ? str : cell.Value2?.ToString())?.Trim() ?? "";

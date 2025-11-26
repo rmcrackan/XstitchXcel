@@ -35,7 +35,7 @@ namespace XstitchXcelLib.Interop
 			workbook = Push(GetWorkbook(Push(app.Workbooks)));
 
 			// get first sheet
-			worksheet = Push(workbook.Worksheets[1]);
+			worksheet = Push((Worksheet)workbook.Worksheets[1]);
 
 			usedRange = Push(worksheet.UsedRange);
 

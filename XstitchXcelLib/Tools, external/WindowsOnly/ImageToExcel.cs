@@ -63,7 +63,7 @@ namespace XstitchXcelLib.Tools
                             break;
                         }
 
-                        var cell = xlRange.Cells[j + 1, i + 1];
+                        var cell = (Excel.Range)xlRange.Cells[j + 1, i + 1];
 
                         // GetPixel and SetPixel are SLOW. Improvements:
                         // - https://csharpexamples.com/tag/parallel-bitmap-processing/
