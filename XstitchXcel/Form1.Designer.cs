@@ -34,6 +34,8 @@ namespace XstitchXcel
             createPatternSplitPanel1 = new XstitchXcelWinFormsLib.Panels.CreatePatternSplitPanel();
             statsTabPage = new System.Windows.Forms.TabPage();
             statsPanel1 = new XstitchXcelWinFormsLib.Panels.StatsPanel();
+            searchTabPage = new System.Windows.Forms.TabPage();
+            searchPanel1 = new XstitchXcelWinFormsLib.Panels.SearchPanel();
             findDmcColorsTabPage = new System.Windows.Forms.TabPage();
             findDmcColorsSplitPanel1 = new XstitchXcelWinFormsLib.Panels.FindDmcColorsSplitPanel();
             replaceColorTabPage = new System.Windows.Forms.TabPage();
@@ -50,6 +52,7 @@ namespace XstitchXcel
             tabControl.SuspendLayout();
             createPatternTabPage.SuspendLayout();
             statsTabPage.SuspendLayout();
+            searchTabPage.SuspendLayout();
             findDmcColorsTabPage.SuspendLayout();
             replaceColorTabPage.SuspendLayout();
             replaceColorNaiveTabPage.SuspendLayout();
@@ -63,6 +66,7 @@ namespace XstitchXcel
             tabControl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             tabControl.Controls.Add(createPatternTabPage);
             tabControl.Controls.Add(statsTabPage);
+            tabControl.Controls.Add(searchTabPage);
             tabControl.Controls.Add(findDmcColorsTabPage);
             tabControl.Controls.Add(replaceColorTabPage);
             tabControl.Controls.Add(replaceColorNaiveTabPage);
@@ -113,6 +117,25 @@ namespace XstitchXcel
             statsPanel1.Name = "statsPanel1";
             statsPanel1.Size = new System.Drawing.Size(748, 352);
             statsPanel1.TabIndex = 0;
+            // 
+            // searchTabPage
+            // 
+            searchTabPage.Controls.Add(searchPanel1);
+            searchTabPage.Location = new System.Drawing.Point(4, 24);
+            searchTabPage.Name = "searchTabPage";
+            searchTabPage.Padding = new System.Windows.Forms.Padding(3);
+            searchTabPage.Size = new System.Drawing.Size(754, 358);
+            searchTabPage.TabIndex = 17;
+            searchTabPage.Text = "Search";
+            searchTabPage.UseVisualStyleBackColor = true;
+            // 
+            // searchPanel1
+            // 
+            searchPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            searchPanel1.Location = new System.Drawing.Point(3, 3);
+            searchPanel1.Name = "searchPanel1";
+            searchPanel1.Size = new System.Drawing.Size(748, 352);
+            searchPanel1.TabIndex = 0;
             // 
             // findDmcColorsTabPage
             // 
@@ -251,6 +274,7 @@ namespace XstitchXcel
             tabControl.ResumeLayout(false);
             createPatternTabPage.ResumeLayout(false);
             statsTabPage.ResumeLayout(false);
+            searchTabPage.ResumeLayout(false);
             findDmcColorsTabPage.ResumeLayout(false);
             replaceColorTabPage.ResumeLayout(false);
             replaceColorNaiveTabPage.ResumeLayout(false);
@@ -265,6 +289,8 @@ namespace XstitchXcel
         private System.Windows.Forms.TabPage createPatternTabPage;
         private XstitchXcelWinFormsLib.Panels.CreatePatternSplitPanel createPatternSplitPanel1;
         private System.Windows.Forms.TabPage statsTabPage;
+        private System.Windows.Forms.TabPage searchTabPage;
+        private XstitchXcelWinFormsLib.Panels.SearchPanel searchPanel1;
         private System.Windows.Forms.TabPage findDmcColorsTabPage;
         private XstitchXcelWinFormsLib.Panels.FindDmcColorsSplitPanel findDmcColorsSplitPanel1;
         private System.Windows.Forms.TabPage replaceColorTabPage;
