@@ -12,5 +12,7 @@ namespace XstitchXcelWinFormsLib
         T GetInstance();
 
         Pattern GetPattern();
+
+        void SelectReplaceColor(string oldColorHex);
     }
 }
