@@ -15,6 +15,7 @@ namespace XstitchXcelWinFormsLib.Panels
         private const string INSTRUCTIONS = null;
 
         private Pattern statsPattern;
+        private string contextMenuHex;
 
         public StatsPanel() : base(new(INSTRUCTIONS, SUBMIT_BUTTON_TEXT))
         {
@@ -22,6 +23,15 @@ namespace XstitchXcelWinFormsLib.Panels
 
             statsCountNum.Value = 14;
             statsUnitCb.SelectedIndex = 0;
+
+            var replaceColorMenuItem = new ToolStripMenuItem("Replace Color: Old color");
+            replaceColorMenuItem.Click += replaceColorMenuItem_Click;
+
+            var statsContextMenu = new ContextMenuStrip();
+            statsContextMenu.Items.Add(replaceColorMenuItem);
+            statsContextMenu.Opening += statsContextMenu_Opening;
+            statsDgv.ContextMenuStrip = statsContextMenu;
+            statsDgv.CellMouseDown += statsDgv_CellMouseDown;
 
             updateStatsOut();
         }
@@ -60,6 +70,27 @@ namespace XstitchXcelWinFormsLib.Panels
             updateStatsOut();
         }
         public override void OnFailure() => statsPattern = null;
+
+        private void statsDgv_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right || e.RowIndex < 0)
+            {
+                contextMenuHex = null;
+                return;
+            }
+
+            statsDgv.CurrentCell = statsDgv.Rows[e.RowIndex].Cells[e.ColumnIndex >= 0 ? e.ColumnIndex : 0];
+            contextMenuHex = statsDgv.Rows[e.RowIndex].Cells[hex.Index].Value?.ToString();
+        }
+
+        private void statsContextMenu_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+            => e.Cancel = string.IsNullOrWhiteSpace(contextMenuHex);
+
+        private void replaceColorMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(contextMenuHex))
+                MasterForm.SelectReplaceOldColor(contextMenuHex);
+        }
 
         private void updateStatsOut(object sender = null, EventArgs e = null)
         {

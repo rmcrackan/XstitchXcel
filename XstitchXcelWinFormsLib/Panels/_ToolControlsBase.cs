@@ -75,7 +75,9 @@ namespace XstitchXcelWinFormsLib.Panels
 
         private void cancelBtn_Click(object sender, EventArgs e) => Runner.Cancel();
 
-        private async void button1_Click(object sender, EventArgs e) => await Runner.RunAsync(this);
+        private async void button1_Click(object sender, EventArgs e) => await OnSubmitAsync();
+
+        protected virtual Task OnSubmitAsync() => Runner.RunAsync(this);
         #endregion
 
         public virtual void SetEnable(bool enable)

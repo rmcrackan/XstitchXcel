@@ -22,6 +22,32 @@ namespace XstitchXcelLib
 
 		public DmcColor GetByDmcNumber(string color) => dmcColors.SingleOrDefault(d => d.DmcNumber.EqualsInsensitive(color.Trim()));
 
+		public List<DmcColor> Search(
+			string query,
+			bool searchHex,
+			bool searchDmcNumber,
+			bool searchDmcName,
+			int limit)
+		{
+			if (string.IsNullOrWhiteSpace(query) || limit < 1)
+				return new List<DmcColor>();
+
+			if (!searchHex && !searchDmcNumber && !searchDmcName)
+				return new List<DmcColor>();
+
+			var term = query.Trim();
+			var hexTerm = term.TrimStart('#');
+
+			return dmcColors
+				.Where(c =>
+					(searchHex && c.Color.ToHex().Contains(hexTerm, StringComparison.OrdinalIgnoreCase))
+					|| (searchDmcNumber && c.DmcNumber.Contains(term, StringComparison.OrdinalIgnoreCase))
+					|| (searchDmcName && c.Name.Contains(term, StringComparison.OrdinalIgnoreCase)))
+				.OrderBy(c => c.DmcNumber)
+				.Take(limit)
+				.ToList();
+		}
+
 		/// <summary>sort by DMC color name, then by hex for non-DMC</summary>
 		public IOrderedEnumerable<Color> GetSortedColors(List<Pixel> pixels) =>
 			pixels

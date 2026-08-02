@@ -13,8 +13,16 @@ namespace XstitchXcelWinFormsLib.Panels
     public partial class ReplaceColorBasePanel : _ToolControlsBase
     {
         public bool BackupChecked => this.backupCb.Checked;
-        public string OldColorName => this.colorBoxControl1.ColorName;
-        public string NewColorName => this.colorBoxControl2.ColorName;
+        public string OldColorName
+        {
+            get => this.colorBoxControl1.ColorName;
+            set => this.colorBoxControl1.ColorName = value;
+        }
+        public string NewColorName
+        {
+            get => this.colorBoxControl2.ColorName;
+            set => this.colorBoxControl2.ColorName = value;
+        }
 
         public ReplaceColorBasePanel() : this(null) { }
         public ReplaceColorBasePanel(string instructions) : base(new(instructions, "Begin color replace"))

@@ -28,6 +28,22 @@ namespace XstitchXcel
         public Control GetInstance() => this;
 
         public Pattern GetPattern() => Configuration.GetPattern(FileName);
+
+        public void SelectReplaceOldColor(string oldColorHex)
+        {
+            tabControl.SelectedTab = replaceColorTabPage;
+            if (tabControlsMap.TryGetValue(replaceColorTabPage, out var toolControls)
+                && toolControls is ReplaceColorInPatternPanel panel)
+                panel.OldColorName = oldColorHex;
+        }
+
+        public void SelectReplaceNewColor(string newColorHex)
+        {
+            tabControl.SelectedTab = replaceColorTabPage;
+            if (tabControlsMap.TryGetValue(replaceColorTabPage, out var toolControls)
+                && toolControls is ReplaceColorInPatternPanel panel)
+                panel.NewColorName = newColorHex;
+        }
         #endregion
 
         public Form1() => InitializeComponent();
