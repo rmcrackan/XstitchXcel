@@ -14,6 +14,7 @@ namespace XstitchXcelWinFormsLib.Panels
 
         private readonly DmcColorProcessor dmcColorProcessor = new();
         private readonly DataTable resultsTable = new();
+        private string contextMenuHex;
 
         public SearchPanel() : base(new(INSTRUCTIONS, SUBMIT_BUTTON_TEXT))
         {
@@ -30,6 +31,15 @@ namespace XstitchXcelWinFormsLib.Panels
             searchDgv.DataSource = resultsTable;
 
             searchDgv.CellFormatting += searchDgv_CellFormatting;
+
+            var replaceColorMenuItem = new ToolStripMenuItem("Replace Color: New color");
+            replaceColorMenuItem.Click += replaceColorMenuItem_Click;
+
+            var searchContextMenu = new ContextMenuStrip();
+            searchContextMenu.Items.Add(replaceColorMenuItem);
+            searchContextMenu.Opening += searchContextMenu_Opening;
+            searchDgv.ContextMenuStrip = searchContextMenu;
+            searchDgv.CellMouseDown += searchDgv_CellMouseDown;
 
             searchTb.TextChanged += (_, _) => PerformSearch();
             hexCb.CheckedChanged += (_, _) => PerformSearch();
@@ -68,6 +78,27 @@ namespace XstitchXcelWinFormsLib.Panels
 
             foreach (var c in results)
                 resultsTable.Rows.Add(c.Color.ToHex(), c.DmcNumber, c.Name);
+        }
+
+        private void searchDgv_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right || e.RowIndex < 0)
+            {
+                contextMenuHex = null;
+                return;
+            }
+
+            searchDgv.CurrentCell = searchDgv.Rows[e.RowIndex].Cells[e.ColumnIndex >= 0 ? e.ColumnIndex : 0];
+            contextMenuHex = searchDgv.Rows[e.RowIndex].Cells[hex.Index].Value?.ToString();
+        }
+
+        private void searchContextMenu_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+            => e.Cancel = string.IsNullOrWhiteSpace(contextMenuHex);
+
+        private void replaceColorMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(contextMenuHex))
+                MasterForm.SelectReplaceNewColor(contextMenuHex);
         }
 
         private void searchDgv_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)

@@ -89,7 +89,7 @@ namespace XstitchXcelWinFormsLib.Panels
         private void replaceColorMenuItem_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(contextMenuHex))
-                MasterForm.SelectReplaceColor(contextMenuHex);
+                MasterForm.SelectReplaceOldColor(contextMenuHex);
         }
 
         private void updateStatsOut(object sender = null, EventArgs e = null)

@@ -18,7 +18,11 @@ namespace XstitchXcelWinFormsLib.Panels
             get => this.colorBoxControl1.ColorName;
             set => this.colorBoxControl1.ColorName = value;
         }
-        public string NewColorName => this.colorBoxControl2.ColorName;
+        public string NewColorName
+        {
+            get => this.colorBoxControl2.ColorName;
+            set => this.colorBoxControl2.ColorName = value;
+        }
 
         public ReplaceColorBasePanel() : this(null) { }
         public ReplaceColorBasePanel(string instructions) : base(new(instructions, "Begin color replace"))
