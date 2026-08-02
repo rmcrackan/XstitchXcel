@@ -115,8 +115,6 @@ namespace XstitchXcelWinFormsLib.Panels
             var color = Color.FromArgb(r, g, b);
             e.CellStyle.BackColor = color;
             e.CellStyle.ForeColor = color.GetContrastColor();
-            e.CellStyle.SelectionBackColor = color;
-            e.CellStyle.SelectionForeColor = color.GetContrastColor();
         }
     }
 }
