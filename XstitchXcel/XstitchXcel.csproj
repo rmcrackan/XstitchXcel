@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows7.0</TargetFramework>
-    <Version>3.0.0.1</Version>
+    <Version>4.0.0.1</Version>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>XstitchXcel</AssemblyName>
 
